@@ -1,27 +1,6 @@
-"""
-Cup Shuffle Tracker - 8-10 second demo video (MP4, 1280x720)
-LinkedIn ke liye. PIL frames + ffmpeg.
-
-Structure (Haseeb ki hidayat, 19 Dec 2026):
-  ~1.2s title frame
-  ~1.0s ball show (ball dabbe ke samne, phir chhup jati hai)
-  ~3.0s ULTRA-FAST shuffle (21 swaps, speed 2.4x, seed 13) - teenon
-        dabbe aik rang, KOI ring/label/highlight NAHI, sirf oopar
-        "Too fast to follow?" text. Insaan ki aankh ball cup kho degi,
-        tracker phir bhi sahi jawab deta hai (asal mein chala kar
-        verify kiya gaya hai, jawab fake nahi).
-  ~0.5s shuffle rukti hai, chhota pause
-  ~1.0s tracker ka jawab: teer (arrow) + "Tracker answer: RIGHT"
-  ~1.5s wohi dabba oopar uthta hai, peeli ball neeche se nikalti hai
-        + CORRECT + stats (50/50, 0.46s per shuffle)
-  ~1.0s end frame (name + GitHub)
-Total ~10s, 30 fps.
-
-Tracker asal mein shuffle track karta hai (tracker.py), jawab usi ka
-hai - video mein ring sirf dikhaya nahi jata.
-
-Haseeb Rasool - BS Robotics and AI, UOL
-"""
+# demo video banata hai (1280x720)
+# pehle ball dikhti hai, phir tez shuffle, aakhir mein tracker ka jawab
+# jawab tracker asal mein nikaalta hai, video mein fake nahi lagaya
 
 import os
 import shutil

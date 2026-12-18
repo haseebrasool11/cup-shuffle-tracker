@@ -1,28 +1,6 @@
-"""
-Cup Shuffle Tracker - TEENON dabbe AIK JAise rang ke hain.
-Pehchan rang se nahi, sirf HARKAT (motion tracking) se hoti hai.
-
-Pipeline (asal computer vision):
-1. Show frame: peeli ball detect karke pata chalta hai ball kis dabbe
-   ke neeche gayi (jaise insaan dekhta hai). Teen dabbe detect hote hain.
-2. Har shuffle frame: image mein dabbon ke rang ke blobs nikalte hain
-   (color segmentation + connected components). Aik rang hai, is liye
-   jab do dabbe cross karte hain to wo AIK blob mein merge ho jate hain.
-3. Har dabbe ka track hai: position + velocity. Har frame pehle
-   predicted position = last position + velocity (constant-velocity
-   prediction), phir detected blobs ko predicted positions se match
-   kiya jata hai (optimal assignment, 6 permutations).
-4. Merge ke doran (2 ya 1 blob): tracks coast karte hain - velocity
-   se aage barhte rehte hain, aur merged blob ke centroid se halki
-   correction milti hai. Split honay par predicted position hi batati
-   hai konsa dabba konsa hai - crossing par identity swap nahi hoti.
-5. Aakhir mein ball wale track ki jagah (LEFT/MIDDLE/RIGHT) jawab hai.
-
-Tracker ko cup IDs ya ground truth NAHI milta - sirf images milti hain.
-NumPy + Pillow only (OpenCV nahi hai is machine par).
-
-Haseeb Rasool - BS Robotics and AI, UOL
-"""
+# cup shuffle tracker
+# teenon dabbe aik hi rang ke hain, pehchan sirf harkat se hoti hai
+# tracker ko sirf images milti hain, asal jawab nahi milta
 
 import itertools
 import time
@@ -37,9 +15,7 @@ MIN_BLOB_AREA = 80             # is se chhota blob noise hai (240x135 par)
 MERGE_AREA_RATIO = 1.45        # itna bara blob = do dabbe merge
 
 
-# ----------------------------------------------------------------------
 # Detection: color segmentation + connected components (run-length)
-# ----------------------------------------------------------------------
 def _color_mask(img, color, tol=60):
     # Channel thresholding (HSV thresholding jaisa kaam): dabbe ka neela
     # rang background/ball/table se alag hai, ball peeli hai.
@@ -50,9 +26,7 @@ def _color_mask(img, color, tol=60):
 
 
 def _connected_blobs(mask):
-    """Run-length connected components. Returns [(cx, cy, area), ...]
-    image coordinates mein. Python loop sirf runs par hai (pixels par
-    nahi), is liye kamzor machine par bhi tez hai."""
+    # aik rang ke blobs nikaalta hai, har blob ka center aur area deta hai
     parent = []
     runs = []          # (row, x0, x1) har run
     prev = []          # pichli row ke run indices
@@ -124,9 +98,7 @@ def detect_ball_x(img):
     return xs.mean() * SCALE
 
 
-# ----------------------------------------------------------------------
 # Tracking: position + velocity, prediction, assignment, merge coasting
-# ----------------------------------------------------------------------
 class Track:
     __slots__ = ("pos", "vel")
 
@@ -161,12 +133,7 @@ CUP_BOTTOM = 85        # center se dabbe ke bottom tak
 
 
 def _update_merged(tracks, idxs, blob):
-    """Merge hue dabbe: velocity se coast + merged blob ki maloomat.
-    Blob ke kinare (bbox extremes) bahir wale dabbon ke kinare hain:
-    leftmost = left dabbe ka left kinara, rightmost = right dabbe ka,
-    top = peeche wale ka, bottom = aage wale ka. Is se merge ke doran
-    bhi dono centers ka andaza milta rehta hai. Centroid se mean ki
-    correction bhi milti hai."""
+    # merge hue dabbe velocity se chalte rehte hain, blob se halki correction milti hai
     pred = {i: tracks[i].pos + tracks[i].vel for i in idxs}
     estimate = {i: pred[i].copy() for i in idxs}
     _cx, _cy, _area, minx, maxx, miny, maxy = blob
@@ -227,11 +194,7 @@ def _step(tracks, blobs):
 
 
 def track(frames, return_path=False):
-    """
-    Poori shuffle track karta hai. Sirf images istemal hoti hain.
-    Returns: (predicted_slot, seconds) ya return_path=True par
-    (predicted_slot, seconds, ball_track_positions_per_processed_frame)
-    """
+    # poori shuffle track karke jawab deta hai, sirf images dekh kar
     start = time.perf_counter()
 
     # Show frame: ball kahan hai + teen dabbe kahan hain

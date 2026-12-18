@@ -1,8 +1,5 @@
-"""
-Demo GIF banata hai: teenon dabbe AIK rang ke, ball shuru mein dikhti
-hai, phir tracker ka peela ring ball wale dabbe ko HARKAT se follow
-karta hai (rang se pehchan mumkin nahi), aakhir mein jawab likha aata hai.
-"""
+# demo.gif banata hai
+# peela ring ball wale dabbe ko harkat se follow karta hai
 
 from PIL import ImageDraw, ImageFont
 

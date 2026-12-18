@@ -1,27 +1,7 @@
-"""
-Cup Shuffle Tracker - REAL CAMERA / VIDEO version
-==================================================
-
-Ye file asal camera ya apni record ki hui video par chalti hai.
-Teen dabbe aik hi rang ke rakhein, ball aik ke neeche chhupayein,
-shuffle karein - tracker ball wale dabbe ko follow karega.
-
-Chalana (Windows laptop par):
-    py camera_tracker.py                  <- live webcam
-    py camera_tracker.py --video test.mp4 <- video file
-
-Controls:
-    1 / 2 / 3   : ball wala dabba chunein (LEFT / MIDDLE / RIGHT)
-                  ya mouse se ball wale dabbe par click karein
-    SPACE       : shuffle ruk jaye to dabayein - jawab aayega
-    R           : reset (naya round)
-    Q           : band karein (quit)
-
-Zaroorat: OpenCV. Install karne ke liye:
-    py -m pip install opencv-contrib-python
-
-Haseeb Rasool - BS Robotics and Artificial Intelligence, UOL
-"""
+# cup shuffle tracker, camera wali version
+# chalana: py camera_tracker.py  (video ke liye --video test.mp4)
+# 1/2/3 ya click se ball wala dabba chuno, SPACE jawab ke liye, R reset, Q band
+# pehle install: py -m pip install opencv-contrib-python
 
 import argparse
 import sys
@@ -37,11 +17,9 @@ except ImportError:
 import numpy as np
 
 
-# ----------------------------------------------------------------------
 # Tracker banana: CSRT sab se acha hai, phir KCF.
 # Dono opencv-contrib mein hote hain. Agar na milein to hum apna
 # color-blob + motion wala tareeqa istemal karenge (neeche BlobTracker).
-# ----------------------------------------------------------------------
 def make_opencv_tracker():
     """(tracker, naam) wapas deta hai, ya (None, None) agar na mile."""
     # Naye OpenCV mein TrackerCSRT_create, purane mein legacy module
@@ -58,12 +36,8 @@ def make_opencv_tracker():
 
 
 class BlobTracker:
-    """
-    Fallback tracker jab OpenCV contrib na ho.
-    Dabbe ka rang click se seekhta hai, phir har frame mein us rang ke
-    blobs dhoondh kar velocity prediction se ball wala dabba follow
-    karta hai - bilkul tracker.py wale tareeqe ki tarah.
-    """
+    # jab OpenCV contrib na ho to ye wala tracker chalta hai
+    # dabbe ka rang click se seekh kar usi rang ko follow karta hai
 
     def __init__(self):
         self.cup_color = None      # BGR rang jo click se seekha
@@ -123,9 +97,7 @@ class BlobTracker:
         return True, self.box
 
 
-# ----------------------------------------------------------------------
 # Madadgaar functions
-# ----------------------------------------------------------------------
 def slot_name(x_center, frame_width):
     """Screen ko teen hisso mein baant kar LEFT/MIDDLE/RIGHT."""
     if x_center < frame_width / 3:
@@ -150,9 +122,7 @@ def draw_label(frame, text, org, color=(0, 255, 255), scale=0.8):
                 color, 2, cv2.LINE_AA)
 
 
-# ----------------------------------------------------------------------
 # Main
-# ----------------------------------------------------------------------
 def main():
     parser = argparse.ArgumentParser(
         description="Cup Shuffle Tracker - real camera / video")

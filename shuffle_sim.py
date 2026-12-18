@@ -1,18 +1,6 @@
-"""
-Cup Shuffle Simulator - apni animation banata hai taake tracker test ho sake.
-Teen dabbe (cups), TEENON KA RANG AUR SHAKAL BILKUL AIK JAISI hai.
-Aik dabbe ke neeche ball chhupi hai.
-
-- Show phase: ball nazar aati hai (dabbe ke samne), taake dekhne wala
-  jaan sake ball kis dabbe ke neeche gayi - bilkul asal game ki tarah.
-- Shuffle phase: ball chhupi hui, dabbe aik jaise, pehchan sirf
-  HARKAT (motion) se ho sakti hai.
-- Ground truth (asal positions / final slot) sirf accuracy naapne ke
-  liye record hota hai. Tracker ko sirf rendered images milti hain,
-  cup IDs ya ground truth NAHI milta.
-
-Haseeb Rasool - BS Robotics and AI, UOL
-"""
+# shuffle ki animation banata hai taake tracker test ho sake
+# teenon dabbe aik rang ke, ball aik ke neeche chhupi hoti hai
+# asal jawab sirf accuracy check karne ke liye rakha hai
 
 import math
 import random
@@ -39,12 +27,7 @@ class Cup:
 
 
 def make_shuffle(seed=42, swaps=14, speed=1.0):
-    """
-    Shuffle plan banata hai.
-    Returns: (frames, ball_cup_id, final_slot_of_ball)
-    frames ground truth hain - in se images render hoti hain aur
-    aakhir mein accuracy naapi jati hai. Tracker inhein nahi dekhta.
-    """
+    # shuffle ka plan banata hai, asal jawab bhi wapas deta hai check ke liye
     rng = random.Random(seed)
     cups = [Cup(i, i) for i in range(3)]
     ball_cup = rng.randrange(3)
@@ -92,12 +75,7 @@ def make_shuffle(seed=42, swaps=14, speed=1.0):
 
 
 def render_frame(frame, scale=1):
-    """
-    Frame ko image banata hai. TEENON dabbe aik hi rang/shakal ke.
-    Ball sirf show phase mein nazar aati hai, shuffle mein chhupi.
-    scale=1 full size (demo), scale=3 chhota (tracking, tez).
-    Yehi image tracker ko milti hai - is ke ilawa kuch nahi.
-    """
+    # frame ko image banata hai, ball sirf shuru mein dikhti hai
     w, h = WIDTH // scale, HEIGHT // scale
     img = Image.new("RGB", (w, h), BG)
     d = ImageDraw.Draw(img)
